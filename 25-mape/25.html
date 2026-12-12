@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zvaigžņu robota pārbaudes stacija</title>
+<style>
+body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #edf5ff; color: #17212b; }
+button, input { font: inherit; padding: 10px 16px; margin: 4px; cursor: pointer; }
+img, audio { max-width: 100%; }
+[hidden] { display: none !important; }
+.kartite { background-color: #ffffff; border: 2px solid #93c5fd; border-radius: 12px; padding: 20px; margin: 16px 0; box-sizing: border-box; }
+button { background-color: #245b91; color: #ffffff; border: 0; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Zvaigžņu robota pārbaudes stacija</h1>
+<p>Pārbaudi robota attēlu, signāla skaņu un punktu pogu.</p>
+<div class="kartite">
+  <h2>Varoņa attēls</h2>
+  <img src="atteli/varonis.svg" alt="Zils robots ar gaišu ekrānu un dzeltenām detaļām" width="128">
+  <h2>Signāla skaņa</h2>
+  <audio controls src="skanas/klikskis.wav"></audio>
+  <p id="punkti">Pārbaudes klikšķi: 0</p>
+  <button onclick="pieskaitit()">Pārbaudīt pogu</button>
+</div>
+<script>
+let punkti = 0;
+function pieskaitit() {
+  punkti = punkti + 1;
+  document.getElementById("punkti").textContent = "Pārbaudes klikšķi: " + punkti;
+}
+</script>
+</body>
+</html>
